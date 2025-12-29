@@ -5,55 +5,55 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: arbi-scanner-php
+    container_name: crypto-spread-php
     working_dir: /var/www
     volumes:
       - ./:/var/www
       - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
     networks:
-      - arbi-scanner-network
+      - crypto-spread-network
     depends_on:
       - mysql
       - redis
 
   nginx:
     image: nginx:alpine
-    container_name: arbi-scanner-nginx
+    container_name: crypto-spread-nginx
     ports:
       - "8080:80"
     volumes:
       - ./:/var/www
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
     networks:
-      - arbi-scanner-network
+      - crypto-spread-network
     depends_on:
       - php-fpm
 
   mysql:
     image: mysql:8.0
-    container_name: arbi-scanner-mysql
+    container_name: crypto-spread-mysql
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-arbi_scanner}
+      MYSQL_DATABASE: ${DB_DATABASE:-crypto_spread}
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
       MYSQL_PASSWORD: ${DB_PASSWORD:-root}
-      MYSQL_USER: ${DB_USERNAME:-arbi_user}
+      MYSQL_USER: ${DB_USERNAME:-crypto_user}
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
-      - arbi-scanner-network
+      - crypto-spread-network
 
   redis:
     image: redis:7-alpine
-    container_name: arbi-scanner-redis
+    container_name: crypto-spread-redis
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - arbi-scanner-network
+      - crypto-spread-network
     command: redis-server --appendonly yes
 
 volumes:
@@ -61,6 +61,6 @@ volumes:
   redis_data:
 
 networks:
-  arbi-scanner-network:
+  crypto-spread-network:
     driver: bridge
 

@@ -112,7 +112,7 @@ class TelegramBotCommand extends Command {
         } else {
             $this->telegramService->sendMessage(
                 $chatId,
-                "Welcome to Arbitrage Scanner Bot! 🔍\n\n" .
+                "Welcome to Crypto Spread Bot! 🔍\n\n" .
                     "Please authenticate using:\n" .
                     "/set_password YOUR_PASSWORD"
             );

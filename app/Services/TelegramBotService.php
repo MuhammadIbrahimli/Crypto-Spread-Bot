@@ -8,12 +8,12 @@ use Illuminate\Support\Facades\Log;
 
 class TelegramBotService {
     private Client $client;
-    private string $botToken;
-    private string $apiUrl;
+    private ?string $botToken;
+    private ?string $apiUrl;
 
     public function __construct() {
         $this->botToken = config('services.telegram.bot_token');
-        $this->apiUrl = "https://api.telegram.org/bot{$this->botToken}";
+        $this->apiUrl = $this->botToken ? "https://api.telegram.org/bot{$this->botToken}" : null;
         $this->client = new Client([
             'timeout' => 10,
             'verify' => true,
@@ -28,6 +28,11 @@ class TelegramBotService {
      * @return bool Success status
      */
     public function sendMessage(string $chatId, string $message): bool {
+        if (!$this->apiUrl || !$this->botToken) {
+            Log::error("Telegram bot token not configured");
+            return false;
+        }
+
         try {
             $response = $this->client->post("{$this->apiUrl}/sendMessage", [
                 'json' => [
@@ -65,6 +70,11 @@ class TelegramBotService {
      * @return array Updates array
      */
     public function getUpdates(?int $offset = null): array {
+        if (!$this->apiUrl || !$this->botToken) {
+            Log::error("Telegram bot token not configured");
+            return [];
+        }
+
         try {
             $params = [];
             if ($offset !== null) {

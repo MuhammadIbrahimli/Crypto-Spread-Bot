@@ -1,4 +1,4 @@
-# Arbi Scanner - Telegram Bot для обнаружения арбитражных возможностей
+# Crypto Spread - Telegram Bot для обнаружения арбитражных возможностей
 
 Полнофункциональный Laravel 10+ проект для обнаружения межбиржевых арбитражных возможностей на криптовалютных биржах с уведомлениями через Telegram бота.
 
@@ -26,7 +26,7 @@
 
 ```bash
 git clone <repository-url>
-cd arbi-scanner
+cd crypto-spread
 composer install
 ```
 
@@ -45,8 +45,8 @@ php artisan key:generate
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=arbi_scanner
-DB_USERNAME=arbi_user
+DB_DATABASE=crypto_spread
+DB_USERNAME=crypto_user
 DB_PASSWORD=your_password
 
 REDIS_HOST=127.0.0.1
@@ -188,7 +188,7 @@ ARBITRAGE_MIN_CAPITAL_USD=100         # Минимальный капитал (�
 ### Supervisor конфигурация
 
 ```ini
-[program:arbi-scanner-queue]
+[program:crypto-spread-queue]
 process_name=%(program_name)s_%(process_num)02d
 command=php /path/to/artisan queue:work redis --sleep=3 --tries=3
 autostart=true
