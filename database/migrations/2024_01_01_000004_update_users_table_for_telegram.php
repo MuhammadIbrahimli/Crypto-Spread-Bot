@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['name', 'email', 'email_verified_at', 'remember_token']);
+            $table->dropColumn(['name', 'email', 'email_verified_at', 'password', 'remember_token']);
             $table->string('telegram_id')->unique()->after('id');
             $table->string('password_hash')->after('telegram_id');
             $table->boolean('is_active')->default(true)->after('password_hash');
@@ -27,6 +27,7 @@ return new class extends Migration {
             $table->string('name')->after('id');
             $table->string('email')->unique()->after('name');
             $table->timestamp('email_verified_at')->nullable()->after('email');
+            $table->string('password')->after('email_verified_at');
             $table->rememberToken()->after('password');
         });
     }

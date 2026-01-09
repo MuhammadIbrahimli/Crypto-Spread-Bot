@@ -7,8 +7,8 @@ use App\Models\Exchange;
 use Illuminate\Support\Facades\Log;
 
 class ArbitrageService {
-    private const MIN_PROFIT_PERCENT = 0.5;
-    private const EXCHANGE_FEE_PERCENT = 0.1; // 0.1% fee per exchange (buy + sell = 0.2%)
+    private const MIN_PROFIT_PERCENT = 0.1;
+    private const EXCHANGE_FEE_PERCENT = 0; // 0.1% fee per exchange (buy + sell = 0.2%)
 
     /**
      * Check arbitrage opportunities for a symbol
@@ -19,7 +19,7 @@ class ArbitrageService {
     public function checkArbitrage(string $symbol): ?Alert {
         $exchanges = Exchange::where('is_active', true)
             ->orderBy('priority')
-            ->get();
+            ->get();    
 
         if ($exchanges->count() < 2) {
             Log::warning("Not enough active exchanges for arbitrage check", [

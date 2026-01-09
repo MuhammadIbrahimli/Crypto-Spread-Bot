@@ -24,13 +24,22 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Set working directory
 WORKDIR /var/www
 
-# Copy existing application directory permissions
-RUN chown -R www-data:www-data /var/www
+# Copy application files
+COPY . .
 
-# Change current user to www
-USER www-data
+# Install Composer dependencies
+RUN composer install --no-interaction --optimize-autoloader --no-dev
 
-# Expose port 9000 and start php-fpm server
+# Set permissions
+RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+
+# Copy entrypoint script
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Expose port 9000
 EXPOSE 9000
+
+ENTRYPOINT ["entrypoint.sh"]
 CMD ["php-fpm"]
 
