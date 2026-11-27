@@ -1,74 +1,83 @@
-# Быстрый старт
+# Quick Start
 
-## Шаг 1: Установка зависимостей
+## 1. Install dependencies
 
 ```bash
 composer install
 ```
 
-## Шаг 2: Настройка окружения
+## 2. Configure the environment
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-Отредактируйте `.env` и укажите:
-- `TELEGRAM_BOT_TOKEN` - токен от @BotFather
-- `TELEGRAM_BOT_PASSWORD` - пароль для доступа к боту
-- Настройки базы данных MySQL
-- Настройки Redis
+Edit `.env` and configure:
 
-## Шаг 3: Запуск с Docker
+- `TELEGRAM_BOT_TOKEN` — token from [@BotFather](https://t.me/BotFather)
+- `TELEGRAM_BOT_PASSWORD` — password required to access the bot
+- MySQL database connection settings
+- Redis connection settings
+
+## 3. Start Docker services
 
 ```bash
 docker-compose up -d
 ```
 
-## Шаг 4: Миграции и сидеры
+## 4. Run migrations and seeders
 
 ```bash
 php artisan migrate
 php artisan db:seed
 ```
 
-## Шаг 5: Запуск сервисов
+## 5. Start the application processes
 
-Откройте 3 терминала:
+Run these commands in separate terminals:
 
-**Терминал 1 - Воркер очередей:**
+**Queue worker**
+
 ```bash
 php artisan queue:work redis --tries=3
 ```
 
-**Терминал 2 - Telegram бот:**
+**Telegram bot**
+
 ```bash
 php artisan telegram:bot
 ```
 
-**Терминал 3 - Фетчер цен:**
+**Price fetcher** (example: fetch BTC/USDT every five seconds)
+
 ```bash
 php artisan arbitrage:fetch-prices BTC/USDT --interval=5
 ```
 
-## Шаг 6: Использование бота
+## 6. Use the bot
 
-1. Найдите вашего бота в Telegram
-2. Отправьте `/start`
-3. Отправьте `/set_password YOUR_PASSWORD` (пароль из .env)
-4. Готово! Вы будете получать уведомления об арбитраже
+1. Open the bot in Telegram and send `/start`.
+2. Send `/set_password YOUR_PASSWORD`, using the password configured in `.env`.
+3. The bot can then send arbitrage notifications.
 
-## Проверка работы
+## Check the application
 
-Проверьте логи:
+Follow the Laravel log:
+
 ```bash
 tail -f storage/logs/laravel.log
 ```
 
-Проверьте базу данных:
+Inspect stored records with Tinker:
+
 ```bash
 php artisan tinker
->>> \App\Models\Price::count()
->>> \App\Models\Alert::count()
 ```
 
+For example:
+
+```php
+\App\Models\Price::count();
+\App\Models\Alert::count();
+```
